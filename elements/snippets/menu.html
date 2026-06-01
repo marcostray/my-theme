@@ -1,0 +1,106 @@
+{% set more_quantity = (settings.menu_quantidade_itens and settings.menu_quantidade_itens matches '/^\\d+$/') ? settings.menu_quantidade_itens : 6 %}
+
+{% if categories | length > more_quantity %}
+    {% set show_categories = categories | slice(0, more_quantity) %}
+    {% set more_categories = categories | slice(more_quantity) %}
+{% else %}
+    {% set show_categories = categories %}
+    {% set more_categories = null %}
+{% endif %}
+
+{% if settings.menu_disposicao == '1' %}
+    {% set menu_disposicao_class = 'justify-center' %}
+{% elseif settings.menu_disposicao == '2' %}
+    {% set menu_disposicao_class = 'justify-between' %}
+{% elseif settings.menu_disposicao == '3' %}
+    {% set menu_disposicao_class = '' %}
+{% elseif settings.menu_disposicao == '4' %}
+    {% set menu_disposicao_class = 'justify-end' %}
+{% else %}
+    {% set menu_disposicao_class = 'justify-center' %}
+{% endif %}
+
+<nav class="nav">
+    <div class="container">
+        <ul class="list flex {{ menu_disposicao_class }}">
+
+            {% element 'snippets/menu-paginas-extras' {'posicao': 1} %}
+
+            {% for key,category in show_categories %}
+                <li class="first-level {%- if category.children %} sub {%- endif %}">
+                    
+                    <a href="{{ category.link }}" title="{{ category.name }}">
+                        <div class="name">
+                            {{ category.name }}
+                        </div>
+                    </a>
+                    
+                    {% if category.children %}
+                    
+                        <div class="sub-list second-level">
+
+                            <ul>
+                        
+                                <a href="{{ category.link }}" title="{{ category.name }}">{{ category.name }}</a>
+        
+                                {% for level2 in category.children %}
+        
+                                    <li {% if level2.children %} class="sub" {% endif %}>
+                                        
+                                        <a href="{{ level2.link }}" title="{{ level2.name }}">{{ level2.name }}</a>
+                                    
+                                        {% if level2.children %}
+                                        <ul class="sub-list third-level">
+                                            {% for level3 in level2.children %}
+                                            <li>
+                                                <a href="{{ level3.link }}" title="{{ level3.name }}">{{ level3.name }}</a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                        {% endif %} 
+        
+                                    </li>
+        
+                                {% endfor %}
+        
+                            </ul>
+
+                        </div>
+
+                    {% endif %} 
+                    
+                </li>
+            {% endfor %}
+
+            {% if more_categories %}
+                <li class="first-level sub">
+
+                    <span role="button" title="Departamentos">
+                        <div class="name">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" style="margin-bottom: -4px;" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+                            </svg> 
+                            {% if settings.menu_texto_mais_categorias|length > 0 %}
+                                {{ settings.menu_texto_mais_categorias }}
+                            {% else %}
+                                + Categorias
+                            {% endif %}
+                        </div>
+                    </span>
+                    
+                    <ul  class="sub-list second-level sub-list-flex">
+                        {% for category in more_categories %}
+                            <li>
+                                <a href="{{ category.link }}" title="{{ category.name }}">{{ category.name }}</a>
+                            </li>
+                        {% endfor %} 
+                    </ul>
+
+                </li>
+            {% endif %}
+
+            {% element 'snippets/menu-paginas-extras' {'posicao': 2} %}
+
+        </ul>
+    </div>
+</nav>

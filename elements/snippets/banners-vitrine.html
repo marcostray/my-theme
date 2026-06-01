@@ -1,0 +1,63 @@
+{% if vitrine_id == '1' %}
+    {% if not utils.is_mobile %}
+        {% if banner.extra1 or banner.extra2 %}
+            <div class="container">
+                <div class="banner-grid">
+                    <div class="item">
+                        {{ banner.extra1 }}
+                    </div>
+                    <div class="item">
+                        {{ banner.extra2 }}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% elseif banner.extra3 and utils.is_mobile %}
+        <div class="container">
+            <div class="banner-grid">
+                {{ banner.extra3 }}
+            </div>
+        </div>
+    {% endif %}
+{% endif %}
+
+{% if vitrine_id == '2' %}
+    {% if not utils.is_mobile %}
+        {% if banner.extra4 or banner.extra5 %}
+            <div class="container">
+                <div class="banner-grid">
+                    <div class="item">
+                        {{ banner.extra4 }}
+                    </div>
+                    <div class="item">
+                        {{ banner.extra5 }}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% elseif banner.extra6 and utils.is_mobile %}
+        <div class="container">
+            <div class="banner-grid">
+                {{ banner.extra6 }}
+            </div>
+        </div>
+    {% endif %}
+{% endif %}
+
+{% if vitrine_id == '3' %}
+    {% if not utils.is_mobile %}
+        {% if banner.extra7 %}
+            <div class="container">
+                <div class="banner-grid">
+                    {{ banner.extra7 }}
+                </div>
+            </div>
+        {% endif %}
+    {% elseif banner.extra8 and utils.is_mobile %}
+        <div class="container">
+            <div class="banner-grid">
+                {{ banner.extra8 }}
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

@@ -1,0 +1,19 @@
+<div class="section section-video-pagina-inicial">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title-section">
+                {% if settings.video_pagina_inicial_titulo|length > 0 %}
+                    {{ settings.video_pagina_inicial_titulo }}
+                {% else %}
+                    Confira nosso Vídeo
+                {% endif %}
+            </h2>
+        </div>
+        
+        {% if settings.video_pagina_inicial_link|length > 0 %}
+            {% set pagina_inicial_link_youtube = settings.video_pagina_inicial_link|replace({'watch?v=' : 'embed/'}) %}
+            <iframe width="100%" height="620" src="{{ pagina_inicial_link_youtube }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        {% endif %}
+
+    </div>
+</div>

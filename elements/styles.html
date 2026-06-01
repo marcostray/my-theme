@@ -1,0 +1,24 @@
+{% set extensionCss = minified ? '.min.css' : '.css' %}
+{% if (utils.is_mobile and settings.habilitar_modo_turbo_mobile == '1' or not utils.is_mobile and settings.habilitar_modo_turbo_desktop == '1') and pages.current == 'home' %}
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link href="{{ asset('css/style' ~ extensionCss) }}" type="text/css" rel="stylesheet"> 
+<link href="{{ asset('css/devrocket' ~ extensionCss) }}" type="text/css" rel="stylesheet"> 
+{% else %}
+
+{# Pre-connects #}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+<link rel="preload" href="{{ asset('css/swiper.min.css')       }}" as="style" type="text/css" >
+
+{# Theme Style #}
+<link href="{{ asset('css/swiper.min.css')}}" type="text/css" rel="stylesheet">
+
+<!-- <link href="{{ asset('css/style' ~ extensionCss) }}" type="text/css" rel="stylesheet">  -->
+<link href="{{ asset('css/style.min.css') }}" type="text/css" rel="stylesheet">
+
+<!-- DevRocket <devrocket.com.br> -->
+<!-- <link href="{{ asset('css/devrocket' ~ extensionCss) }}" type="text/css" rel="stylesheet">  -->
+<link href="{{ asset('css/devrocket.min.css') }}" type="text/css" rel="stylesheet">
+{% endif %}
